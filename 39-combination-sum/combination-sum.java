@@ -1,20 +1,19 @@
 class Solution {
-    public void combiSum(int[] arr,List<Integer> list,List<List<Integer>> ans,int idx,int target){
+    public void helper(int idx,List<List<Integer>> ans,List<Integer> list,int[] arr,int target){
         if(idx==arr.length || target<0) return;
         if(target==0){
-            ans.add(new ArrayList(list));
+            ans.add(new ArrayList<>(list));
             return;
         }
         list.add(arr[idx]);
-        combiSum(arr,list,ans,idx,target-arr[idx]);
+        helper(idx,ans,list,arr,target-arr[idx]);
 
         list.remove(list.size()-1);
-        combiSum(arr,list,ans,idx+1,target);
+        helper(idx+1,ans,list,arr,target);
     }
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        List<Integer> list=new ArrayList<>();
         List<List<Integer>> ans=new ArrayList<>();
-        combiSum(candidates,list,ans,0,target);
+        helper(0,ans,new ArrayList<>(),candidates,target);
         return ans;
     }
 }
