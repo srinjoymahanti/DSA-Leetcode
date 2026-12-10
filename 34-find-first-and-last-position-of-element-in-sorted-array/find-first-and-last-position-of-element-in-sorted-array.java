@@ -30,21 +30,21 @@ class Solution {
     public int[] searchRange(int[] nums, int target) {
         int n=nums.length;
         int[] ans={-1,-1};
-        int lo=0,hi=n-1;
-        while(lo<=hi){
+        int lo=0,hi=n;
+        while(lo<hi){
             int mid=lo+(hi-lo)/2;
             if(nums[mid]==target){
-                if(mid>0 && nums[mid-1]==nums[mid]) hi=mid-1;
+                if(mid>0 && nums[mid-1]==nums[mid]) hi=mid;
                 else{
                     ans[0]=mid;
                     break;
                 }
             }
             else if(nums[mid]<target) lo=mid+1;
-            else hi=mid-1;
+            else hi=mid;
         }
-        lo=0;hi=n-1;
-        while(lo<=hi){
+        lo=0;hi=n;
+        while(lo<hi){
             int mid=lo+(hi-lo)/2;
             if(nums[mid]==target){
                 if(mid<n-1 && nums[mid]==nums[mid+1]) lo=mid+1;
@@ -54,7 +54,7 @@ class Solution {
                 }
             }
             else if(nums[mid]<target) lo=mid+1;
-            else hi=mid-1;
+            else hi=mid;
         }
         return ans;
     }
